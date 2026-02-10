@@ -25,4 +25,4 @@ En la actualidad, las empresas de mensajería en Colombia enfrentan una **deuda 
 * **Gerentes de Flota / Jefes de Operaciones:** Usuarios estratégicos que consumen los datos para asegurar la continuidad del negocio.
 * **Conductores:** Actores clave en la actualización de datos de campo y beneficiarios de la claridad en la asignación de responsabilidades.
 * **Departamentos Administrativos y Legales:** Encargados de la gobernanza de documentos y el control de vigencias.
-* **Entes de Control (Supertransporte / RUNT):** Receptores de la trazabilidad y transparencia que ofrece el sistema para el cumplimiento normativo en el territorio colombiano.
+* **Entes de Control (Supertransporte / RUNT):** Receptores de la trazabilidad y transparencia que ofrece el sistema para el cumplimiento normativo en el territorio colombiano
