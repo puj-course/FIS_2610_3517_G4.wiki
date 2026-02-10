@@ -45,6 +45,72 @@ Esta sección contiene la especificación de los 100 requerimientos funcionales 
 | **RF-49** | Trazabilidad | El sistema debe permitir filtrar el inventario de la flota por sede o grupo operativo. | Media |
 | **RF-50** | Trazabilidad | El sistema debe validar que un conductor tenga licencia vigente antes de la asignación. | Alta |
 
+### Gestión de Mantenimiento e Integridad Técnica
+| ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
+| :--- | :--- | :--- | :--- |
+| **RF-51** | El sistema debe registrar la fecha y el tipo de mantenimiento (preventivo/correctivo) realizado. | Alta | Diseño |
+| **RF-52** | El sistema debe almacenar el kilometraje del vehículo al momento de la intervención técnica. | Alta | Diseño |
+| **RF-53** | El sistema debe guardar el nombre del centro de servicio que realizó el mantenimiento. | Media | Diseño |
+| **RF-54** | El sistema debe permitir adjuntar facturas o certificados de garantía en formato PDF. | Media | Despliegue y Documentación |
+| **RF-55** | El sistema debe listar los repuestos instalados con su respectivo número de parte. | Media | Diseño |
+| **RF-56** | El sistema debe registrar la fecha estimada para la próxima revisión técnica. | Alta | Diseño |
+| **RF-57** | El sistema debe almacenar el costo total de la intervención para historial financiero. | Baja | Diseño |
+| **RF-58** | El sistema debe permitir registrar observaciones técnicas sobre el estado del activo. | Media | Front |
+| **RF-59** | El sistema debe validar que la fecha de mantenimiento no sea posterior a la actual. | Alta | Diseño |
+| **RF-60** | El sistema debe generar un historial de intervenciones por vehículo en orden cronológico. | Alta | Diseño |
+
+### Seguridad, Acceso y Control de Usuario
+| ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
+| :--- | :--- | :--- | :--- |
+| **RF-61** | El sistema debe requerir autenticación mediante usuario y contraseña para el acceso. | Alta | Diseño |
+| **RF-62** | El sistema debe asignar permisos de lectura o escritura según el rol del integrante. | Alta | Diseño |
+| **RF-63** | El sistema debe registrar un log de auditoría con el ID del usuario que crea o modifica datos. | Alta | Diseño |
+| **RF-64** | El sistema debe cifrar las contraseñas de los usuarios en la base de datos. | Alta | Diseño |
+| **RF-65** | El sistema debe cerrar la sesión del usuario tras 30 minutos de inactividad detectada. | Media | Diseño |
+| **RF-66** | El sistema debe bloquear el acceso tras cinco intentos fallidos de inicio de sesión. | Media | Diseño |
+| **RF-67** | El sistema debe registrar la dirección IP desde la cual se realizan cambios críticos. | Baja | Diseño |
+| **RF-68** | El sistema debe permitir la recuperación de acceso mediante validación por correo. | Media | Front |
+| **RF-69** | El sistema debe impedir la eliminación física de registros; solo permite inactivación lógica. | Alta | Diseño |
+| **RF-70** | El sistema debe validar la complejidad de la contraseña según estándares de seguridad. | Baja | Diseño |
+
+### Generación de Reportes e Integración de Datos
+| ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
+| :--- | :--- | :--- | :--- |
+| **RF-71** | El sistema debe generar un reporte de disponibilidad operativa de la flota en tiempo real. | Alta | Front |
+| **RF-72** | El sistema debe permitir la exportación de la base de datos de vehículos a formato CSV. | Media | Despliegue y Documentación |
+| **RF-73** | El sistema debe visualizar gráficas de distribución de la flota por modelo y año. | Baja | Front |
+| **RF-74** | El sistema debe listar vehículos con documentos próximos a vencer en los siguientes 30 días. | Alta | Diseño |
+| **RF-75** | El sistema debe permitir la descarga masiva de las fotos de activos por grupo operativo. | Baja | Despliegue y Documentación |
+| **RF-76** | El sistema debe mostrar el conteo total de vehículos activos en el panel principal. | Media | Front |
+| **RF-77** | El sistema debe permitir filtrar los registros por tipo de combustible utilizado. | Media | Front |
+| **RF-78** | El sistema debe generar un resumen de costos de mantenimiento por semestre. | Baja | Diseño |
+| **RF-79** | El sistema debe visualizar el tiempo promedio de asignación de un conductor a un activo. | Baja | Diseño |
+| **RF-80** | El sistema debe incluir la firma digital del responsable en los reportes de hoja de vida. | Media | Despliegue y Documentación |
+
+### Administración y Calidad del Sistema
+| ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
+| :--- | :--- | :--- | :--- |
+| **RF-81** | El sistema debe permitir al administrador crear y editar perfiles de sedes operativas. | Alta | Diseño |
+| **RF-82** | El sistema debe permitir la creación de grupos lógicos para organizar la flota. | Media | Diseño |
+| **RF-83** | El sistema debe permitir la carga masiva de conductores mediante plantillas estandarizadas. | Media | Despliegue y Documentación |
+| **RF-84** | El sistema debe permitir configurar los parámetros globales de las alertas de vigencia. | Alta | Diseño |
+| **RF-85** | El sistema debe mostrar un log con los errores de carga documental reportados. | Media | Diseño |
+| **RF-86** | El sistema debe permitir la personalización del logo corporativo en los reportes PDF. | Baja | Front |
+| **RF-87** | El sistema debe validar que los correos electrónicos tengan un formato estándar (RFC 5322). | Alta | Diseño |
+| **RF-88** | El sistema debe permitir la asignación de múltiples supervisores a un mismo grupo de flota. | Media | Diseño |
+| **RF-89** | El sistema debe registrar la fecha y hora de la última copia de seguridad de los datos. | Alta | Despliegue y Documentación |
+| **RF-90** | El sistema debe permitir la visualización de los términos de la licencia MIT en el perfil. | Baja | Front |
+| **RF-91** | El sistema debe impedir el ingreso de caracteres especiales en el campo de la placa. | Alta | Diseño |
+| **RF-92** | El sistema debe convertir a mayúsculas todos los registros de texto técnico automáticamente. | Baja | Front |
+| **RF-93** | El sistema debe validar que el número de motor tenga la longitud definida por fabricante. | Media | Diseño |
+| **RF-94** | El sistema debe confirmar mediante un modal antes de realizar cambios irreversibles. | Media | Front |
+| **RF-95** | El sistema debe mostrar mensajes de error cuando falla la conexión con el repositorio. | Alta | Diseño |
+| **RF-96** | El sistema debe permitir la búsqueda predictiva de vehículos por placa o VIN. | Media | Front |
+| **RF-97** | El sistema debe cargar la interfaz principal en menos de 2 segundos (rendimiento). | Media | Front |
+| **RF-98** | El sistema debe ser compatible con los navegadores Chrome, Firefox y Safari. | Alta | Pruebas |
+| **RF-99** | El sistema debe mantener la integridad referencial al inactivar un conductor o sede. | Alta | Diseño |
+| **RF-100** | El sistema debe mostrar la versión actual del software en el pie de página. | Baja | Front |
+
 
 ## 2.2 Especificación de Casos de Uso
 
