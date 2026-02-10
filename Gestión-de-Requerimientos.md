@@ -2,7 +2,7 @@
 
 # 2.1 Lista Maestra de Requerimientos Funcionales
 
-Esta sección contiene la especificación de los 100 requerimientos funcionales que rigen el sistema de gestión de datos de flotas. [cite_start]Cada requerimiento ha sido mapeado como un **Issue** en el tablero Kanban del proyecto para su seguimiento ágil[cite: 8, 67].
+Esta sección contiene la especificación de los 100 requerimientos funcionales que rigen el sistema de gestión de datos de flotas. Cada requerimiento ha sido mapeado como un **Issue** en el tablero Kanban del proyecto para su seguimiento ágil.
 
 | ID | Categoría | Especificación del Requerimiento | Prioridad |
 | :--- | :--- | :--- | :--- |
