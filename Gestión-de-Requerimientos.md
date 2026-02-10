@@ -45,7 +45,6 @@ Esta sección contiene la especificación de los 100 requerimientos funcionales 
 | **RF-49** | Trazabilidad | El sistema debe permitir filtrar el inventario de la flota por sede o grupo operativo. | Media |
 | **RF-50** | Trazabilidad | El sistema debe validar que un conductor tenga licencia vigente antes de la asignación. | Alta |
 
-> [cite_start]**Nota:** Para ver la lista completa de los 100 requerimientos y su estado de ejecución, consulte el tablero de [GitHub Projects](https://github.com/tu-usuario/tu-repo/projects)[cite: 60, 114].
 
 ## 2.2 Especificación de Casos de Uso
 
