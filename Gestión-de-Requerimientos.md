@@ -17,7 +17,7 @@ A continuación se detallan los Casos de Uso del sistema bajo el formato técnic
 | **Id Caso de Uso** | CU-001 |
 | **Nombre** | Registro de Activo Vehicular |
 | **Objetivo en contexto** | Crear una hoja de vida digital única para centralizar los datos técnicos de un vehículo nuevo en el inventario de la flota. |
-| **Actores Participantes** | [cite_start]Jefe de Flota, Administrador[cite: 19, 20]. |
+| **Actores Participantes** | Jefe de Flota, Administrador. |
 | **Entradas** | Placa, número de chasis (VIN), marca, modelo, capacidad de carga, tipo de motor. |
 | **Salidas** | Registro exitoso en la base de datos, visualización del activo en el repositorio maestro. |
 | **Requerimientos asociados** | Gestión de Datos Técnicos (RF-01 a RF-20). |
@@ -37,7 +37,7 @@ A continuación se detallan los Casos de Uso del sistema bajo el formato técnic
 | **Id Caso de Uso** | CU-002 |
 | **Nombre** | Actualización de Documentación Legal |
 | **Objetivo en contexto** | Cargar archivos digitales (SOAT, Tecnicomecánica) y registrar sus metadatos de vigencia para asegurar la integridad documental. |
-| **Actores Participantes** | [cite_start]Administrativo de Flota[cite: 27, 28]. |
+| **Actores Participantes** | Administrativo de Flota. |
 | **Entradas** | Archivo en formato PDF, fecha de expedición, fecha de vencimiento, ente emisor. |
 | **Salidas** | Documento almacenado en el repositorio, actualización del estado de vigencia en el dashboard. |
 | **Requerimientos asociados** | Control Documental y Alertas (RF-21 a RF-40). |
@@ -57,7 +57,7 @@ A continuación se detallan los Casos de Uso del sistema bajo el formato técnic
 | **Id Caso de Uso** | CU-003 |
 | **Nombre** | Consulta de Historial de Asignaciones |
 | **Objetivo en contexto** | Recuperar la traza histórica e inmutable de conductores responsables asociados a un vehículo específico. |
-| **Actores Participantes** | [cite_start]Jefe de Operaciones, Auditor[cite: 27, 42]. |
+| **Actores Participantes** | Jefe de Operaciones, Auditor. |
 | **Entradas** | Número de placa del vehículo, rango de fechas de consulta. |
 | **Salidas** | Listado cronológico de conductores con fechas de inicio y entrega de responsabilidad. |
 | **Requerimientos asociados** | Trazabilidad y Auditoría (RF-12, RF-85). |
