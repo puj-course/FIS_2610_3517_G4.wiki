@@ -21,7 +21,7 @@ A continuación se detallan los Casos de Uso del sistema bajo el formato técnic
 | **Entradas** | Placa, número de chasis (VIN), marca, modelo, capacidad de carga, tipo de motor. |
 | **Salidas** | Registro exitoso en la base de datos, visualización del activo en el repositorio maestro. |
 | **Requerimientos asociados** | Gestión de Datos Técnicos (RF-01 a RF-20). |
-| **Pre-Condiciones** | [cite_start]El usuario debe estar autenticado con permisos de administración[cite: 15, 53]. |
+| **Pre-Condiciones** | El usuario debe estar autenticado con permisos de administración. |
 | **Post-Condiciones** | El vehículo queda habilitado para la carga de documentos legales y asignación de conductores. |
 
 ---
