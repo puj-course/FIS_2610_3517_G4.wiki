@@ -1,52 +1,71 @@
 # 2. Gestión de Requerimientos
 
-# 2.2 Inventario de Requerimientos Funcionales
+# 2.2 Inventario de Requerimientos Funcionales (01-50)
 
-Siguiendo el modelo de gestión de datos 360°, se presentan los requerimientos finales del sistema. [cite_start]Cada requerimiento debe ser gestionado como un **Issue** y categorizado mediante **Labels** en el tablero `KAMBAN_FIS_2510_G#`[cite: 10, 60, 69].
+Siguiendo el modelo de gestión de datos 360°, se presentan los primeros 50 requerimientos del sistema. Cada uno debe ser gestionado como un **Issue** y categorizado mediante **Labels** en el tablero del proyecto.
 
 ### Gestión de Identidad y Datos Técnicos
 | ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
 | :--- | :--- | :--- | :--- |
-| **RF-01** | El sistema debe registrar la placa única de cada vehículo en el repositorio. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-02** | El sistema debe validar que el número de chasis (VIN) tenga 17 caracteres. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-03** | El sistema debe almacenar el número de motor y serie de la unidad. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-04** | El sistema debe guardar marca, modelo y año de fabricación del activo. | Media | [cite_start]Diseño [cite: 77] |
-| **RF-05** | El sistema debe registrar la capacidad de carga (kg/m3) y dimensiones. | Media | [cite_start]Diseño [cite: 77] |
-| **RF-06** | El sistema debe permitir asignar un color distintivo al vehículo en el inventario. | Baja | [cite_start]Front [cite: 75] |
-| **RF-07** | El sistema debe registrar el tipo de combustible y cilindraje del motor. | Media | [cite_start]Diseño [cite: 77] |
-| **RF-08** | El sistema debe permitir la carga de una imagen de referencia del vehículo. | Baja | [cite_start]Front [cite: 75] |
-| **RF-09** | El sistema debe impedir el registro de placas duplicadas en la base de datos. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-10** | El sistema debe permitir la inactivación lógica de activos fuera de servicio. | Media | [cite_start]Diseño [cite: 77] |
+| **RF-01** | El sistema debe registrar la placa única de cada vehículo en el repositorio. | Alta | Diseño |
+| **RF-02** | El sistema debe validar que el número de chasis (VIN) tenga 17 caracteres. | Alta | Diseño |
+| **RF-03** | El sistema debe almacenar el número de motor y serie de la unidad. | Alta | Diseño |
+| **RF-04** | El sistema debe guardar marca, modelo y año de fabricación del activo. | Media | Diseño |
+| **RF-05** | El sistema debe registrar la capacidad de carga (kg/m3) y dimensiones. | Media | Diseño |
+| **RF-06** | El sistema debe permitir asignar un color distintivo al vehículo en el inventario. | Baja | Front |
+| **RF-07** | El sistema debe registrar el tipo de combustible y cilindraje del motor. | Media | Diseño |
+| **RF-08** | El sistema debe permitir la carga de una imagen de referencia del vehículo. | Baja | Front |
+| **RF-09** | El sistema debe impedir el registro de placas duplicadas en la base de datos. | Alta | Diseño |
+| **RF-10** | El sistema debe permitir la inactivación lógica de activos fuera de servicio. | Media | Diseño |
+| **RF-11** | El sistema debe permitir la edición de datos técnicos por usuarios autorizados. | Alta | Diseño |
+| **RF-12** | El sistema debe listar los vehículos según su estado operativo (Activo/Inactivo). | Media | Front |
+| **RF-13** | El sistema debe almacenar el kilometraje inicial al momento del registro. | Alta | Diseño |
+| **RF-14** | El sistema debe permitir la clasificación por tipo de vehículo (Van, Camión, Moto). | Media | Diseño |
+| **RF-15** | El sistema debe registrar el país y ciudad de operación del vehículo. | Baja | Diseño |
+| **RF-16** | El sistema debe guardar la fecha de la última inspección física realizada. | Media | Diseño |
+| **RF-17** | El sistema debe permitir asociar un código interno de inventario a cada activo. | Baja | Diseño |
+| **RF-18** | El sistema debe mostrar el historial de cambios en los datos técnicos. | Alta | Diseño |
+| **RF-19** | El sistema debe validar que los campos numéricos no acepten caracteres de texto. | Alta | Diseño |
+| **RF-20** | El sistema debe generar una ficha técnica resumida del vehículo en pantalla. | Media | Front |
 
 ### Control Documental y Alertas de Vigencia
 | ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
 | :--- | :--- | :--- | :--- |
-| **RF-21** | El sistema debe registrar la fecha de vencimiento del SOAT. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-22** | El sistema debe registrar la fecha de vencimiento de la Tecnicomecánica. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-23** | El sistema debe permitir el cargue de documentos en formato PDF. | Alta | [cite_start]Despliegue [cite: 74] |
-| **RF-24** | El sistema debe calcular los días restantes para el vencimiento documental. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-25** | El sistema debe emitir una alerta visual 30 días antes de un vencimiento. | Media | [cite_start]Front [cite: 75] |
-| **RF-26** | El sistema debe enviar una notificación crítica 7 días antes de un vencimiento. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-27** | El sistema debe bloquear la operación si un documento está vencido. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-28** | El sistema debe almacenar el histórico de renovaciones de cada póliza. | Media | [cite_start]Diseño [cite: 77] |
-| **RF-29** | El sistema debe capturar el ente emisor de cada certificado cargado. | Baja | [cite_start]Diseño [cite: 77] |
-| **RF-30** | El sistema debe mostrar un semáforo de estado según la vigencia de datos. | Alta | [cite_start]Front [cite: 75] |
-
-
+| **RF-21** | El sistema debe registrar la fecha de vencimiento del SOAT. | Alta | Diseño |
+| **RF-22** | El sistema debe registrar la fecha de vencimiento de la Tecnicomecánica. | Alta | Diseño |
+| **RF-23** | El sistema debe permitir el cargue de documentos en formato PDF. | Alta | Despliegue y Documentación |
+| **RF-24** | El sistema debe calcular los días restantes para el vencimiento documental. | Alta | Diseño |
+| **RF-25** | El sistema debe emitir una alerta visual 30 días antes de un vencimiento. | Media | Front |
+| **RF-26** | El sistema debe enviar una notificación crítica 7 días antes de un vencimiento. | Alta | Diseño |
+| **RF-27** | El sistema debe bloquear la operación si un documento está vencido. | Alta | Diseño |
+| **RF-28** | El sistema debe almacenar el historial de renovaciones de cada póliza. | Media | Diseño |
+| **RF-29** | El sistema debe capturar el ente emisor de cada certificado cargado. | Baja | Diseño |
+| **RF-30** | El sistema debe mostrar un semáforo de estado según la vigencia de datos. | Alta | Front |
+| **RF-31** | El sistema debe permitir descargar los documentos cargados en cualquier momento. | Media | Despliegue y Documentación |
+| **RF-32** | El sistema debe registrar la fecha de expedición de cada documento. | Media | Diseño |
+| **RF-33** | El sistema debe validar que la fecha de vencimiento sea mayor a la de expedición. | Alta | Diseño |
+| **RF-34** | El sistema debe permitir buscar vehículos por documentos próximos a vencer. | Alta | Front |
+| **RF-35** | El sistema debe registrar el número de serie de la tarjeta de operación. | Media | Diseño |
+| **RF-36** | El sistema debe permitir la carga de certificados de seguros extracontractuales. | Media | Despliegue y Documentación |
+| **RF-37** | El sistema debe mostrar un contador de días de mora para documentos vencidos. | Baja | Front |
+| **RF-38** | El sistema debe permitir la actualización masiva de fechas de vigencia. | Baja | Diseño |
+| **RF-39** | El sistema debe registrar la resolución de la entidad que emite el permiso. | Baja | Diseño |
+| **RF-40** | El sistema debe alertar si un documento cargado está duplicado en otro vehículo. | Media | Diseño |
 
 ### Trazabilidad de Actores y Auditoría
 | ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
 | :--- | :--- | :--- | :--- |
-| **RF-41** | El sistema debe registrar el conductor responsable de cada vehículo. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-42** | El sistema debe guardar fecha y hora de inicio de cada asignación. | Media | [cite_start]Diseño [cite: 77] |
-| **RF-43** | El sistema debe almacenar la fecha y hora de entrega del activo. | Media | [cite_start]Diseño [cite: 77] |
-| **RF-44** | El sistema debe generar un log inmutable de cambios en la hoja de vida. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-45** | El sistema debe registrar el kilometraje reportado en cada relevo. | Media | [cite_start]Diseño [cite: 77] |
-| **RF-46** | El sistema debe permitir la búsqueda de conductores por placa histórica. | Alta | [cite_start]Front [cite: 75] |
-| **RF-47** | El sistema debe asociar cada registro al usuario que realizó la acción. | Alta | [cite_start]Diseño [cite: 77] |
-| **RF-48** | El sistema debe generar reportes en PDF de la hoja de vida consolidada. | Media | [cite_start]Despliegue [cite: 74] |
-| **RF-49** | El sistema debe permitir filtrar la flota por sedes operativas. | Media | [cite_start]Front [cite: 75] |
-| **RF-50** | El sistema debe validar la vigencia de la licencia del conductor asignado. | Alta | [cite_start]Diseño [cite: 77] |
+| **RF-41** | El sistema debe registrar el conductor responsable de cada vehículo. | Alta | Diseño |
+| **RF-42** | El sistema debe guardar fecha y hora de inicio de cada asignación. | Media | Diseño |
+| **RF-43** | El sistema debe almacenar la fecha y hora de entrega del activo. | Media | Diseño |
+| **RF-44** | El sistema debe generar un log inmutable de cambios en la hoja de vida. | Alta | Diseño |
+| **RF-45** | El sistema debe registrar el kilometraje reportado en cada relevo. | Media | Diseño |
+| **RF-46** | El sistema debe permitir la búsqueda de conductores por placa histórica. | Alta | Front |
+| **RF-47** | El sistema debe asociar cada registro al usuario que realizó la acción. | Alta | Diseño |
+| **RF-48** | El sistema debe generar reportes en PDF de la hoja de vida consolidada. | Media | Despliegue y Documentación |
+| **RF-49** | El sistema debe permitir filtrar la flota por sedes operativas. | Media | Front |
+| **RF-50** | El sistema debe validar la vigencia de la licencia del conductor asignado. | Alta | Diseño |
+
 ### Gestión de Mantenimiento e Integridad Técnica
 | ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
 | :--- | :--- | :--- | :--- |
