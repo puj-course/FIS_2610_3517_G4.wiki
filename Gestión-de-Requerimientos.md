@@ -2,7 +2,7 @@
 
 # 2.1 Inventario de Requerimientos Funcionales
 
-Siguiendo el modelo de gestión de datos 360°, se presentan los primeros 50 requerimientos del sistema.
+Siguiendo el modelo de gestión de datos 360°.
 
 ### Gestión de Identidad y Datos Técnicos
 | ID | Especificación del Requerimiento | Prioridad | Categoría (Label) |
