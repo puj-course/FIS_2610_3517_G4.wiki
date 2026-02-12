@@ -3,8 +3,6 @@
 
 En esta sección se documenta el **Product Backlog** del proyecto **SYNTIX TECH — Drive Control**, estructurado mediante Historias de Usuario. Cada historia sigue el formato estándar: *"Como [rol], quiero [acción], para [beneficio]"*, permitiendo centrar el desarrollo en el valor entregado al usuario final.
 
-## 2.3.1 Inventario de Historias de Usuario
-
 | ID | Historia de Usuario | Prioridad | Label |
 | :--- | :--- | :--- | :--- |
 | **HU-01** | **Como** Usuario, **quiero** iniciar sesión con credenciales cifradas **para** acceder de forma segura a mis datos. | Alta | Diseño |
