@@ -1,41 +1,9 @@
-3. Arquitectura y Diseño
+flowchart TD
 
-**Hemos diseñado dos estructuras para el sistema:**
+A[Usuario / Administrador de flota]
 
-**Arquitectura en Capas**
+A --> B[Capa de Presentación<br>React Interface<br>Dashboard y Formularios]
 
-Usuario
-   │
-   ▼
-Capa de Presentación
-(React / Interfaz Web)
-   │
-   ▼
-Capa de Lógica de Negocio
-(JavaScript / React Hooks / Services)
-   │
-   ▼
-Capa de Datos
-(LocalStorage / Mock Data)
+B --> C[Capa de Lógica de Negocio<br>Gestión de vehículos<br>Cálculo de vencimientos<br>Reglas del sistema]
 
-
-**Diagrama de Componentes **
-
-                Drive Control System
-                       │
- ┌─────────────────────┼─────────────────────┐
- │                     │                     │
- ▼                     ▼                     ▼
-Autenticación     Gestión de Vehículos   Gestión Documental
- │                     │                     │
- ▼                     ▼                     ▼
-Control de sesión     CRUD Vehículos      Registro SOAT
-Protección de rutas   Búsqueda por placa  Cálculo de estado
-                                           (vigente / vencer / vencido)
-
-                       │
-                       ▼
-                  Dashboard
-            - Semáforo documental
-            - Contadores de estado
-            - Lista de vehículos en riesgo
+C --> D[Capa de Datos<br>LocalStorage<br>Mock Data]
