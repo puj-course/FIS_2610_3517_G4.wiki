@@ -7,11 +7,9 @@ Nuestra plataforma funciona como la **única fuente de verdad** (Single Source o
 
 ## 📌 Índice de Contenidos
 1. [[Visión General del Proyecto]]
-2. [[Gestión de Requerimientos]]
 3. [[Arquitectura y Diseño]]
 4. [[Componentes y Tecnologías]]
 5. [[Diagramas del Sistema]]
-6. [[Modelo de Inteligencia Artificial]]
 7. [[DevOps y Automatización]]
 8. [[Métricas de Calidad]]
 
