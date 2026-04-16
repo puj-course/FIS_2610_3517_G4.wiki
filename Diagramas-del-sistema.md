@@ -38,3 +38,7 @@ E --> E1[Indicadores tipo semáforo]
 E --> E2[Contadores de estado]
 E --> E3[Lista de vehículos en riesgo]
 ```
+
+### Diagrama de Clases
+
+[Ver Diagrama de Clases](https://github.com/TU-USUARIO/TU-REPO/blob/main/Docs/Arquitectura/UML/DiagramaDeClases.pdf)
