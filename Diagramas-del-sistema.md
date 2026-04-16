@@ -42,3 +42,48 @@ E --> E3[Lista de vehículos en riesgo]
 ### Diagrama de Clases
 
 [Ver Diagrama de Clases](https://github.com/puj-course/FIS_2610_3517_G4/blob/main/Docs/Arquitectura/UML/DiagramaDeClases.pdf)
+
+### Diagrama de Componentes 
+
+```mermaid 
+
+graph TB
+    subgraph Frontend ["DriveControl App (Frontend)"]
+        direction TB
+        subgraph UI ["Interfaz de Usuario (UI)"]
+            DSH[Dashboard Semáforo]
+            CRUD[Vistas de Gestión/CRUD]
+        end
+
+        subgraph Core ["Lógica de Negocio"]
+            GF[Gestor de Flota]
+            GD[Gestor Documental]
+            MA[Motor de Alertas]
+        end
+
+        subgraph DataAccess ["Capa de Datos"]
+            RL[Repositorio Local]
+            SIO[Servicio de Integración Mock]
+        end
+    end
+
+    subgraph Infrastructure ["Almacenamiento e Integraciones"]
+        LS[(LocalStorage API)]
+        EXT[API Oficial Mock]
+    end
+
+    %% Relaciones UI a Core
+    DSH --> MA
+    CRUD --> GF
+    CRUD --> GD
+
+    %% Relaciones Core a DataAccess
+    GF --> RL
+    GD --> RL
+    MA --> RL
+    GF --> SIO
+
+    %% Relaciones DataAccess a Infraestructura
+    RL --> LS
+    SIO -.-> EXT
+```
