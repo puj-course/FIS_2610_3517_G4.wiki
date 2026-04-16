@@ -126,6 +126,13 @@ graph TD
     style External fill:#dfd,stroke:#333,stroke-dasharray: 5 5
 
 ```
+
+Servidor de Alojamiento: Representa el lugar donde residen los archivos estáticos (HTML, CSS y JavaScript) del repositorio de GitHub, listos para ser servidos al usuario.
+
+Nodo del Cliente (Navegador): Es donde ocurre toda la ejecución real. Al ser una aplicación basada en JavaScript Vanilla, el navegador procesa la lógica y utiliza su propio almacenamiento interno para guardar los datos de la flota.
+
+Servicios Externos: Incluye la infraestructura de red necesaria para las simulaciones de consulta por placa, conectando la aplicación con fuentes de datos externas ficticias (mocks).
+
 ### Diagrama de Data Base
 
 <img width="2260" height="3630" alt="image" src="https://github.com/user-attachments/assets/bf2c967e-35c0-494a-96b5-129603768241" />
