@@ -137,8 +137,6 @@ Servicios Externos: Incluye la infraestructura de red necesaria para las simulac
 
 Este documento describe la arquitectura de la base de datos para el sistema de gestión de flotas. El modelo está diseñado para garantizar la integridad referencial entre usuarios, conductores, vehículos y sus respectivos estados legales.
 
-## 1. Diagrama de Entidad-Relación (ER)
-
 A continuación se presenta la visualización del modelo utilizando Mermaid:
 
 ```mermaid
