@@ -41,4 +41,4 @@ E --> E3[Lista de vehículos en riesgo]
 
 ### Diagrama de Clases
 
-[Ver Diagrama de Clases](https://github.com/TU-USUARIO/TU-REPO/blob/main/Docs/Arquitectura/UML/DiagramaDeClases.pdf)
+[Ver Diagrama de Clases](https://github.com/puj-course/FIS_2610_3517_G4/blob/main/Docs/Arquitectura/UML/DiagramaDeClases.pdf)
