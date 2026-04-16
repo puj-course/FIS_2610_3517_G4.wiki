@@ -126,4 +126,7 @@ graph TD
     style External fill:#dfd,stroke:#333,stroke-dasharray: 5 5
 
 ```
+### Diagrama de Data Base
+
+<img width="2260" height="3630" alt="image" src="https://github.com/user-attachments/assets/bf2c967e-35c0-494a-96b5-129603768241" />
 
