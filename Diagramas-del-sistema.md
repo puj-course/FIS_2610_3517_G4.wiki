@@ -87,3 +87,37 @@ graph TB
     RL --> LS
     SIO -.-> EXT
 ```
+
+### Diagrama de despliegue 
+
+```mermaid 
+graph TD
+    subgraph ServerNode ["Servidor de Alojamiento (GitHub Pages)"]
+        direction TB
+        Files["Archivos Estáticos<br/>(HTML, CSS, JS, Assets)"]
+    end
+
+    subgraph ClientNode ["Dispositivo del Usuario (Navegador)"]
+        subgraph Browser ["Entorno del Navegador"]
+            App["Ejecución JS (DriveControl)"]
+            subgraph BrowserStorage ["Memoria Persistente"]
+                LocalDB[(LocalStorage - JSON)]
+            end
+        end
+    end
+
+    subgraph External ["Servicios Externos"]
+        MockAPI[Mock Server / Data]
+    end
+
+    %% Conexiones
+    ServerNode -- "HTTPS / Descarga" --> ClientNode
+    App -- "Persistencia Sincrónica" --> LocalDB
+    App -. "Fetch (Simulado)" .-> MockAPI
+
+    style ServerNode fill:#f9f,stroke:#333,stroke-width:2px
+    style ClientNode fill:#bbf,stroke:#333,stroke-width:2px
+    style External fill:#dfd,stroke:#333,stroke-dasharray: 5 5
+
+```
+
