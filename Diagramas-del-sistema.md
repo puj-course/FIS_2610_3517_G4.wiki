@@ -39,6 +39,12 @@ E --> E2[Contadores de estado]
 E --> E3[Lista de vehículos en riesgo]
 ```
 
+Interfaz de Usuario (UI): Contiene los módulos encargados de la visualización, como el Dashboard de cumplimiento tipo semáforo y los formularios para la gestión de vehículos (CRUD).
+
+Lógica de Negocio (Core): Es el motor del sistema que procesa las reglas de seguimiento documental, calcula el estado de las alertas basadas en fechas de vencimiento y gestiona la asociación entre vehículos y conductores.
+
+Capa de Acceso a Datos: Actúa como intermediario para persistir la información en el LocalStorage del navegador y maneja la simulación de integración (mock) para la validación de placas
+
 ### Diagrama de Clases
 
 [Ver Diagrama de Clases](https://github.com/puj-course/FIS_2610_3517_G4/blob/main/Docs/Arquitectura/UML/DiagramaDeClases.pdf)
