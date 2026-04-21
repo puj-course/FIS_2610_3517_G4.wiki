@@ -240,6 +240,9 @@ graph TB
 ```
 
 ### Diagrama de despliegue 
+
+Este diagrama describe la arquitectura de despliegue del sistema DriveControl, mostrando cómo se distribuye la aplicación entre el navegador del usuario, el servidor de alojamiento y los servicios simulados. El modelo está diseñado para ofrecer una ejecución ágil del lado del cliente, manteniendo la persistencia local y preparando la base para futuras conexiones con servicios externos. 
+
 ```mermaid 
 flowchart LR
     subgraph Dispositivo["Dispositivo del Usuario (Navegador)"]
