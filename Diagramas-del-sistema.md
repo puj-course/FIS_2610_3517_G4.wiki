@@ -12,49 +12,187 @@ B --> C[Capa de Lógica de Negocio<br>Gestión de vehículos<br>Cálculo de venc
 C --> D[Capa de Datos<br>LocalStorage<br>Mock Data]
 ```
 
-
-### Diagrama de Componentes
-
-```mermaid
-flowchart TD
-
-A[Drive Control System]
-
-A --> B[Autenticación]
-A --> C[Gestión de Vehículos]
-A --> D[Gestión Documental]
-A --> E[Dashboard]
-
-B --> B1[Control de sesión]
-B --> B2[Protección de rutas]
-
-C --> C1[CRUD de vehículos]
-C --> C2[Búsqueda por placa]
-
-D --> D1[Registro SOAT]
-D --> D2[Cálculo de estado<br>Vigente / Por vencer / Vencido]
-
-E --> E1[Indicadores tipo semáforo]
-E --> E2[Contadores de estado]
-E --> E3[Lista de vehículos en riesgo]
-```
-
-Interfaz de Usuario (UI): Contiene los módulos encargados de la visualización, como el Dashboard de cumplimiento tipo semáforo y los formularios para la gestión de vehículos (CRUD).
-
-Lógica de Negocio (Core): Es el motor del sistema que procesa las reglas de seguimiento documental, calcula el estado de las alertas basadas en fechas de vencimiento y gestiona la asociación entre vehículos y conductores.
-
-Capa de Acceso a Datos: Actúa como intermediario para persistir la información en el LocalStorage del navegador y maneja la simulación de integración (mock) para la validación de placas
-
 ### Diagrama de Clases
 
-[Ver Diagrama de Clases](https://github.com/puj-course/FIS_2610_3517_G4/blob/main/Docs/Arquitectura/UML/DiagramaDeClases.pdf)
+Este diagrama de clases representa la arquitectura de software de la plataforma DriveControl, estructurada bajo un modelo de Clean Architecture y patrones de diseño avanzados. El núcleo del sistema utiliza Context API y Custom Hooks para la gestión de estados y lógica de negocio (vehículos, conductores y documentos), mientras que la capa de notificaciones se desacopla mediante un Singleton (AlertHub) que centraliza alertas transformadas por Adapters específicos. La flexibilidad del sistema se garantiza a través del patrón Strategy para el ordenamiento dinámico de alertas y un Factory para la creación de componentes de interfaz (Modales), asegurando que la aplicación sea escalable, mantenible y siga los principios de responsabilidad única y bajo acoplamiento.
+
+```mermaid
+classDiagram
+    direction TB
+    class App {
+        +render() JSX
+    }
+    class AuthContext {
+        +user: User
+        +isAuthenticated: bool
+        +login(email, password)
+        +register(email, password, empresa, telefono)
+        +logout()
+    }
+    class DocumentsContext {
+        +soats: Soat[]
+        +addSoat(soat)
+        +removeSoat(id)
+    }
+    class DashboardLayout {
+        +render() JSX
+    }
+    class HomePage
+    class LoginPage
+    class DashboardPage
+    class VehiculosPage
+    class ConductoresPage
+    class DocumentosPage
+    class AlertasPage
+    class ValidacionRUNTPage
+    class ReportesPage
+    class User {
+        +email: string
+        +empresa: string
+        +telefono: string
+    }
+    class Vehicle {
+        +id: string
+        +placa: string
+        +marca: string
+        +modelo: string
+        +anio: number
+        +conductorId: string
+        +ownerEmail: string
+    }
+    class Conductor {
+        +id: string
+        +nombre: string
+        +documento: string
+        +categoria: string
+        +fechaVencimiento: string
+        +estado: string
+    }
+    class Soat {
+        +id: string
+        +vehiculoId: string
+        +numeroPoliza: string
+        +fechaVencimiento: string
+        +estado: string
+    }
+    class Alert {
+        +id: string
+        +tipo: string
+        +mensaje: string
+        +diasRestantes: number
+        +prioridad: string
+    }
+    class useVehicles {
+        +vehiculos: Vehicle[]
+        +addVehicle(v)
+        +updateVehicle(id, data)
+        +deleteVehicle(id)
+        +assignConductor(vId, cId)
+    }
+    class useConductors {
+        +conductores: Conductor[]
+        +addConductor(c)
+        +updateConductor(id, data)
+        +deleteConductor(id)
+    }
+    class useAlerts {
+        +alerts: Alert[]
+        +criticalAlerts: Alert[]
+        +warningAlerts: Alert[]
+    }
+    class useRUNTSimulator {
+        +searchByPlaca(placa)
+        +searchByVIN(vin)
+    }
+    class AlertHubSingleton {
+        -instance: AlertHubSingleton$
+        -sortStrategy: AlertSortStrategy
+        +getInstance()$
+        +registerSourceAlerts(key, alerts)
+        +getAllAlerts() Alert[]
+        +subscribe(listener)
+    }
+    class AlertSortStrategy {
+        <<abstract>>
+        +sort(alerts)* Alert[]
+    }
+    class PriorityAlertSortStrategy {
+        +sort(alerts) Alert[]
+    }
+    class UrgencyAlertSortStrategy {
+        +sort(alerts) Alert[]
+    }
+    class BaseAlertAdapter {
+        <<abstract>>
+        +adapt(item)* Alert
+        +adaptMany(items) Alert[]
+    }
+    class VehicleAlertAdapter
+    class ConductorAlertAdapter
+    class SoatAlertAdapter
+    class BaseModalFactory {
+        <<abstract>>
+        +canHandle(type) bool
+        +createModal(type, props) JSX
+    }
+    class AuthModalFactory
+    class FleetModalFactory
+    class DateUtils {
+        +calculateDaysRemaining()$
+        +calculateDocumentState()$
+        +getWorstState()$
+    }
+    App --> AuthContext : provides
+    App --> DocumentsContext : provides
+    App --> DashboardLayout
+    App --> HomePage
+    App --> LoginPage
+    AuthContext --> User
+    DashboardLayout --> DashboardPage
+    DashboardLayout --> VehiculosPage
+    DashboardLayout --> ConductoresPage
+    DashboardLayout --> DocumentosPage
+    DashboardLayout --> AlertasPage
+    DashboardLayout --> ValidacionRUNTPage
+    DashboardLayout --> ReportesPage
+    Vehicle --> Conductor : conductorId
+    Soat --> Vehicle : vehiculoId
+    VehiculosPage ..> useVehicles
+    ConductoresPage ..> useConductors
+    AlertasPage ..> useAlerts
+    ValidacionRUNTPage ..> useRUNTSimulator
+    DashboardPage ..> useVehicles
+    DashboardPage ..> useAlerts
+    useVehicles --> Vehicle
+    useConductors --> Conductor
+    useAlerts --> Alert
+    DocumentsContext --> Soat
+    useVehicles ..> DateUtils
+    useConductors ..> DateUtils
+    AlertSortStrategy <|-- PriorityAlertSortStrategy
+    AlertSortStrategy <|-- UrgencyAlertSortStrategy
+    AlertHubSingleton o-- AlertSortStrategy
+    BaseAlertAdapter <|-- VehicleAlertAdapter
+    BaseAlertAdapter <|-- ConductorAlertAdapter
+    BaseAlertAdapter <|-- SoatAlertAdapter
+    VehicleAlertAdapter ..> Vehicle : adapta
+    ConductorAlertAdapter ..> Conductor : adapta
+    SoatAlertAdapter ..> Soat : adapta
+    VehicleAlertAdapter ..> AlertHubSingleton : publica
+    ConductorAlertAdapter ..> AlertHubSingleton : publica
+    SoatAlertAdapter ..> AlertHubSingleton : publica
+    useAlerts ..> AlertHubSingleton : consume
+    BaseModalFactory <|-- AuthModalFactory
+    BaseModalFactory <|-- FleetModalFactory
+```
 
 ### Diagrama de Componentes 
 
-```mermaid 
+Este diagrama representa la evolución de DriveControl hacia una arquitectura escalable de tres capas, donde la persistencia de datos migra de un almacenamiento local volátil a una base de datos distribuida en MongoDB Atlas. En este esquema, el Frontend se desacopla de la infraestructura mediante un cliente de API (Axios/Fetch), encargándose únicamente de la lógica de negocio y la visualización de alertas; mientras tanto, un Backend en Node.js actúa como intermediario para gestionar la seguridad y las operaciones CRUD directamente en la nube. Esta transición permite la sincronización multi-dispositivo y la integridad de los datos de la flota, transformando una aplicación cliente-side en una plataforma Full-Stack robusta alineada con estándares modernos de desarrollo de software.
 
+```mermaid 
 graph TB
-    subgraph Frontend ["DriveControl App (Frontend)"]
+    subgraph Frontend ["DriveControl App (React Frontend)"]
         direction TB
         subgraph UI ["Interfaz de Usuario (UI)"]
             DSH[Dashboard Semáforo]
@@ -68,13 +206,18 @@ graph TB
         end
 
         subgraph DataAccess ["Capa de Datos"]
-            RL[Repositorio Local]
+            API_C[API Client / Axios]
             SIO[Servicio de Integración Mock]
         end
     end
 
-    subgraph Infrastructure ["Almacenamiento e Integraciones"]
-        LS[(LocalStorage API)]
+    subgraph Backend ["Backend Services (Node.js/Express)"]
+        SRV[Servidor de API]
+        AUTH[Auth Service]
+    end
+
+    subgraph Cloud ["Infraestructura de Datos"]
+        DB[(MongoDB Atlas)]
         EXT[API Oficial Mock]
     end
 
@@ -83,47 +226,19 @@ graph TB
     CRUD --> GF
     CRUD --> GD
 
-    %% Relaciones Core a DataAccess
-    GF --> RL
-    GD --> RL
-    MA --> RL
-    GF --> SIO
+    %% Relaciones Core a DataAccess (Hacia la API)
+    GF --> API_C
+    GD --> API_C
+    MA --> API_C
 
-    %% Relaciones DataAccess a Infraestructura
-    RL --> LS
+    %% Conexión a Base de Datos Real
+    API_C ==> SRV
+    SRV ==> DB
     SIO -.-> EXT
+
 ```
 
 ### Diagrama de despliegue 
-
-```mermaid 
-graph TD
-    subgraph ServerNode ["Servidor de Alojamiento (GitHub Pages)"]
-        direction TB
-        Files["Archivos Estáticos<br/>(HTML, CSS, JS, Assets)"]
-    end
-
-    subgraph ClientNode ["Dispositivo del Usuario (Navegador)"]
-        subgraph Browser ["Entorno del Navegador"]
-            App["Ejecución JS (DriveControl)"]
-            subgraph BrowserStorage ["Memoria Persistente"]
-                LocalDB[(LocalStorage - JSON)]
-            end
-        end
-    end
-
-    subgraph External ["Servicios Externos"]
-        MockAPI[Mock Server / Data]
-    end
-
-    %% Conexiones
-    ServerNode -- "HTTPS / Descarga" --> ClientNode
-    App -- "Persistencia Sincrónica" --> LocalDB
-    App -. "Fetch (Simulado)" .-> MockAPI
-
-    style ServerNode fill:#f9f,stroke:#333,stroke-width:2px
-    style ClientNode fill:#bbf,stroke:#333,stroke-width:2px
-    style External fill:#dfd,stroke:#333,stroke-dasharray: 5 5
 
 ```
 
