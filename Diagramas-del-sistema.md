@@ -1,4 +1,5 @@
 ### Arquitectura en Capas
+Este diagrama representa la estructura de Arquitectura en Capas de la aplicación, organizada bajo el principio de separación de responsabilidades para facilitar el mantenimiento y la escalabilidad del sistema. El flujo comienza con el Usuario, quien interactúa con la Capa de Presentación desarrollada en React para visualizar datos y gestionar formularios; esta capa se comunica con la Lógica de Negocio, donde residen las reglas críticas como el cálculo de vencimientos de documentos y el control de la flota. Finalmente, la información se procesa en la Capa de Datos, la cual actualmente gestiona la persistencia de forma local mediante LocalStorage y datos simulados, asegurando que cada componente del software opere de manera independiente y organizada.
 
 ```mermaid
 flowchart TD
@@ -239,14 +240,40 @@ graph TB
 ```
 
 ### Diagrama de despliegue 
+```mermaid 
+flowchart LR
+    subgraph Dispositivo["Dispositivo del Usuario (Navegador)"]
+        subgraph Navegador["Entorno del Navegador"]
+            EjecucionJS["Ejecución JS (DriveControl)"]
+        end
+    end
+ 
+    subgraph Servidor["Servidor de Alojamiento (GitHub Pages)"]
+        Archivos["Archivos Estáticos
+        (HTML, CSS, JS, Assets)"]
+    end
+ 
+    subgraph Externo["Servicios Externos"]
+        MockServer["Mock Server / Data"]
+    end
+ 
+    %% Descarga inicial de la app
+    Archivos -->|HTTPS / Descarga| EjecucionJS
+ 
+    %% Consumo de datos simulados
+    EjecucionJS -.->|Fetch Simulado| MockServer
+ 
+    %% Estilos para replicar la imagen
+    style Dispositivo fill:#2d2a4a,stroke:#8b7fd6,color:#ffffff
+    style Navegador fill:#3a3a3a,stroke:#888888,color:#ffffff
+    style Servidor fill:#ff7fcf,stroke:#ff7fcf,color:#ffffff
+    style Externo fill:#d4f5d4,stroke:#8fcf8f,color:#000000
+    style EjecucionJS fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    style Archivos fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+    style MockServer fill:#1a1a1a,stroke:#ffffff,color:#ffffff
+
 
 ```
-
-Servidor de Alojamiento: Representa el lugar donde residen los archivos estáticos (HTML, CSS y JavaScript) del repositorio de GitHub, listos para ser servidos al usuario.
-
-Nodo del Cliente (Navegador): Es donde ocurre toda la ejecución real. Al ser una aplicación basada en JavaScript Vanilla, el navegador procesa la lógica y utiliza su propio almacenamiento interno para guardar los datos de la flota.
-
-Servicios Externos: Incluye la infraestructura de red necesaria para las simulaciones de consulta por placa, conectando la aplicación con fuentes de datos externas ficticias (mocks).
 
 ### Diagrama de Data Base
 
