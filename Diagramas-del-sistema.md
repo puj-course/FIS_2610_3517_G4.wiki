@@ -189,7 +189,7 @@ classDiagram
 
 ### Diagrama de Componentes 
 
-Este diagrama representa la evolución de DriveControl hacia una arquitectura escalable de tres capas, donde la persistencia de datos migra de un almacenamiento local volátil a una base de datos distribuida en MongoDB Atlas. En este esquema, el Frontend se desacopla de la infraestructura mediante un cliente de API (Axios/Fetch), encargándose únicamente de la lógica de negocio y la visualización de alertas; mientras tanto, un Backend en Node.js actúa como intermediario para gestionar la seguridad y las operaciones CRUD directamente en la nube. Esta transición permite la sincronización multi-dispositivo y la integridad de los datos de la flota, transformando una aplicación cliente-side en una plataforma Full-Stack robusta alineada con estándares modernos de desarrollo de software.
+Este diagrama ilustra la arquitectura Full-Stack estructurada en tres capas de la plataforma DriveControl. El Frontend (React) se divide internamente de forma modular: la interfaz (UI) captura las acciones del usuario y las delega a los gestores de lógica de negocio (Core), los cuales a su vez utilizan un cliente HTTP centralizado (Axios) en la capa de datos para enviar la información fuera del navegador. Estas peticiones llegan a un Backend (Node.js/Express), que actúa como el único intermediario seguro y autorizado para procesar las operaciones y conectarse de forma definitiva con la base de datos en la nube MongoDB Atlas, garantizando así la persistencia real, la seguridad y la sincronización de los datos de la flota en cualquier dispositivo.
 
 ```mermaid 
 graph TB
