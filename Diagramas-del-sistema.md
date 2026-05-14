@@ -242,27 +242,30 @@ graph TB
 ### Diagrama de despliegue 
 
 Este diagrama describe la arquitectura de despliegue del sistema DriveControl, mostrando cómo se distribuye la aplicación entre el navegador del usuario, el servidor de alojamiento y los servicios simulados. El modelo está diseñado para ofrecer una ejecución ágil del lado del cliente, manteniendo la persistencia local y preparando la base para futuras conexiones con servicios externos. 
-
 ```mermaid
 graph TD
     Usuario((Usuario/Admin))
 
     subgraph DockerHost [Servidor Docker Engine]
-        Frontend[Contenedor Web: Nginx + React]
+        Frontend[Contenedor Web: Vite + React]
         Backend[Contenedor API: Node.js]
+        MongoDB_Local[(Contenedor MongoDB)]
     end
 
     subgraph ServiciosExternos [Servicios en la Nube]
-        MongoDB[(MongoDB Atlas)]
+        MongoDB_Atlas[(MongoDB Atlas)]
         Twilio[API Twilio SMS]
+        Gmail[Gmail SMTP]
         Discord[Discord Webhook]
     end
 
-    Usuario ==>|Puerto 80| Frontend
-    Frontend -.->|Peticiones API| Backend
-    Backend ==> MongoDB
-    Backend ==> Twilio
-    Backend ==> Discord
+    Usuario -->|Puerto 3000| Frontend
+    Frontend -->|Peticiones API| Backend
+    Backend --> MongoDB_Local
+    Backend --> MongoDB_Atlas
+    Backend --> Twilio
+    Backend --> Gmail
+    Backend --> Discord
 ```
 
 ### Diagrama de Data Base
