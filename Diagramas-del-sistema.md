@@ -244,40 +244,40 @@ graph TB
 Este diagrama describe la arquitectura de despliegue del sistema DriveControl, mostrando cómo se distribuye la aplicación entre el navegador del usuario, el servidor de alojamiento y los servicios simulados. El modelo está diseñado para ofrecer una ejecución ágil del lado del cliente, manteniendo la persistencia local y preparando la base para futuras conexiones con servicios externos. 
 
 graph TD
-    subgraph Internet ["Acceso Externo (Navegador Usuario)"]
-        USR((Usuario/Admin))
-    end
+    %% Nodo de Usuario
+    USR((Usuario/Admin))
 
-    subgraph Docker_Host ["Servidor (Docker Engine)"]
+    subgraph Servidor_Docker [Servidor con Docker Engine]
+        direction TB
         
-        subgraph Docker_Network ["Red Virtual Interna"]
+        subgraph Red_Virtual [Red Interna: drivecontrol-net]
             
-            subgraph Contenedor_Web ["Contenedor: Web (Frontend)"]
+            subgraph Contenedor_Web [Contenedor Frontend]
                 NGINX[Servidor Nginx]
-                React_App[Build de React/Vite]
-                NGINX --- React_App
+                ReactApp[Build de React/Vite]
+                NGINX --- ReactApp
             end
 
-            subgraph Contenedor_API ["Contenedor: Backend (API)"]
+            subgraph Contenedor_API [Contenedor Backend]
                 NodeJS[Entorno Node.js]
-                Express_App[Servidor Express]
-                NodeJS --- Express_App
+                ExpressApp[Servidor Express]
+                NodeJS --- ExpressApp
             end
         end
     end
 
-    subgraph Cloud_Services ["Servicios Externos"]
+    subgraph Nube [Servicios Externos]
         Atlas[(MongoDB Atlas)]
-        Twilio_API[API Twilio]
-        Discord_WH[Discord Webhook]
+        Twilio[API Twilio SMS]
+        Discord[Discord Webhook]
     end
 
-    %% Conexiones
+    %% Relaciones de red
     USR ==>|Puerto 80| NGINX
-    React_App -.->|Peticiones API| Express_App
-    Express_App ==> Atlas
-    Express_App ==> Twilio_API
-    Express_App ==> Discord_WH
+    ReactApp -.->|JSON API| ExpressApp
+    ExpressApp ==> Atlas
+    ExpressApp ==> Twilio
+    ExpressApp ==> Discord
 
 ### Diagrama de Data Base
 
