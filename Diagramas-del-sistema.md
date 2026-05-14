@@ -248,9 +248,9 @@ graph TD
         USR((Usuario/Admin))
     end
 
-    subgraph Docker_Host ["Servidor de Producción / Localhost (Docker Engine)"]
+    subgraph Docker_Host ["Servidor (Docker Engine)"]
         
-        subgraph Docker_Network ["Red Interna Virtual (Bridge: drivecontrol-network)"]
+        subgraph Docker_Network ["Red Virtual Interna"]
             
             subgraph Contenedor_Web ["Contenedor: Web (Frontend)"]
                 NGINX[Servidor Nginx]
@@ -263,38 +263,21 @@ graph TD
                 Express_App[Servidor Express]
                 NodeJS --- Express_App
             end
-
-            subgraph Contenedor_DB ["Contenedor: Database (Opcional Local)"]
-                Mongo_Image[Imagen MongoDB]
-                Mongo_Data[(Volumen: mongodb_data)]
-                Mongo_Image --- Mongo_Data
-            end
         end
     end
 
-    subgraph Cloud_Services ["Servicios en la Nube (Externos)"]
-        Atlas[(MongoDB Atlas Cloud)]
-        Twilio_API[API de Twilio - SMS]
-        Discord_WH[Webhook de Discord]
+    subgraph Cloud_Services ["Servicios Externos"]
+        Atlas[(MongoDB Atlas)]
+        Twilio_API[API Twilio]
+        Discord_WH[Discord Webhook]
     end
 
-    %% Conexiones de Red y Mapeo de Puertos
-    USR ==>|Puerto 80:80| NGINX
+    %% Conexiones
+    USR ==>|Puerto 80| NGINX
     React_App -.->|Peticiones API| Express_App
-    
-    %% Conexiones Salientes del Backend
-    Express_App ==>|Puerto 27017| Atlas
-    Express_App ==>|HTTPS / POST| Twilio_API
-    Express_App ==>|HTTPS / POST| Discord_WH
-    
-    %% Relación con el contenedor local si se usa para pruebas
-    %% Express_App -.->|Conexión Local| Mongo_Image
-
-    style Docker_Host fill:#f9f9f9,stroke:#333,stroke-width:2px
-    style Docker_Network fill:#e1f5fe,stroke:#01579b,stroke-dasharray: 5 5
-    style Contenedor_Web fill:#fff9c4,stroke:#fbc02d
-    style Contenedor_API fill:#c8e6c9,stroke:#388e3c
-    style Cloud_Services fill:#f3e5f5,stroke:#7b1fa2
+    Express_App ==> Atlas
+    Express_App ==> Twilio_API
+    Express_App ==> Discord_WH
 
 ### Diagrama de Data Base
 
