@@ -246,30 +246,23 @@ Este diagrama describe la arquitectura de despliegue del sistema DriveControl, m
 ```mermaid
 graph TD
     Usuario((Usuario/Admin))
-    Dev((Desarrollador))
 
     subgraph DockerHost [Servidor Docker Engine]
-        Frontend[Contenedor Web: Vite + React]
+        Frontend[Contenedor Web: Nginx + React]
         Backend[Contenedor API: Node.js]
-        MongoDB_Local[(Contenedor MongoDB)]
     end
 
     subgraph ServiciosExternos [Servicios en la Nube]
-        MongoDB_Atlas[(MongoDB Atlas)]
+        MongoDB[(MongoDB Atlas)]
         Twilio[API Twilio SMS]
-        Gmail[Gmail SMTP]
         Discord[Discord Webhook]
-        GitHub[GitHub Actions CI/CD]
     end
 
-    Usuario ==>|Puerto 3000| Frontend
+    Usuario ==>|Puerto 80| Frontend
     Frontend -.->|Peticiones API| Backend
-    Backend ==> MongoDB_Local
-    Backend ==> MongoDB_Atlas
+    Backend ==> MongoDB
     Backend ==> Twilio
-    Backend ==> Gmail
-    Dev -->|Push| GitHub
-    GitHub -->|Notificaciones| Discord
+    Backend ==> Discord
 ```
 
 ### Diagrama de Data Base
