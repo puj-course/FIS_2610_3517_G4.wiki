@@ -243,41 +243,27 @@ graph TB
 
 Este diagrama describe la arquitectura de despliegue del sistema DriveControl, mostrando cómo se distribuye la aplicación entre el navegador del usuario, el servidor de alojamiento y los servicios simulados. El modelo está diseñado para ofrecer una ejecución ágil del lado del cliente, manteniendo la persistencia local y preparando la base para futuras conexiones con servicios externos. 
 
+```mermaid
 graph TD
-    %% Nodo de Usuario
-    USR((Usuario/Admin))
+    Usuario((Usuario/Admin))
 
-    subgraph Servidor_Docker [Servidor con Docker Engine]
-        direction TB
-        
-        subgraph Red_Virtual [Red Interna: drivecontrol-net]
-            
-            subgraph Contenedor_Web [Contenedor Frontend]
-                NGINX[Servidor Nginx]
-                ReactApp[Build de React/Vite]
-                NGINX --- ReactApp
-            end
-
-            subgraph Contenedor_API [Contenedor Backend]
-                NodeJS[Entorno Node.js]
-                ExpressApp[Servidor Express]
-                NodeJS --- ExpressApp
-            end
-        end
+    subgraph DockerHost [Servidor Docker Engine]
+        Frontend[Contenedor Web: Nginx + React]
+        Backend[Contenedor API: Node.js]
     end
 
-    subgraph Nube [Servicios Externos]
-        Atlas[(MongoDB Atlas)]
+    subgraph ServiciosExternos [Servicios en la Nube]
+        MongoDB[(MongoDB Atlas)]
         Twilio[API Twilio SMS]
         Discord[Discord Webhook]
     end
 
-    %% Relaciones de red
-    USR ==>|Puerto 80| NGINX
-    ReactApp -.->|JSON API| ExpressApp
-    ExpressApp ==> Atlas
-    ExpressApp ==> Twilio
-    ExpressApp ==> Discord
+    Usuario ==>|Puerto 80| Frontend
+    Frontend -.->|Peticiones API| Backend
+    Backend ==> MongoDB
+    Backend ==> Twilio
+    Backend ==> Discord
+```
 
 ### Diagrama de Data Base
 
